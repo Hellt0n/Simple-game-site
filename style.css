@@ -1,0 +1,212 @@
+/*сброс стилей и корректировка всего сайта*/
+
+* {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #141414;
+    color: #f5f5f5;
+    line-height: 1.6;
+}
+
+/*Шапка*/
+
+header {
+    background: linear-gradient(135deg, #1f1f1f, #141414);
+    padding: 40px 20px;
+    border-bottom: 1px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.logo:hover {
+    transform: rotate(-25deg) scale(1.00);
+    transition: 0.8s ease-in-out
+}
+
+.logo:not(:hover) {
+    transform: rotate(25deg) scale(1.05);
+    transition: 0.7s ease-out;
+}
+
+header>h1 {
+    font-size: 2.4rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #f97316;
+}
+
+.layout {
+    display: flex;
+}
+
+/*Навигационная панель*/
+
+.side {
+    padding-top: 15px;
+    width: 240px;
+    border-right: 1px solid #2A2A2A;
+}
+.item {
+    margin-top: 7px;
+}
+
+.item:hover {
+    color: #F5F5F5
+}
+
+.link {
+    display: flex;
+    padding: 12px 24px;
+    text-decoration: none;
+    color: #a3a3a3;
+    transition: 0.25s ease;
+}
+
+.link:hover {
+    color: #f5f5f5;
+    background-color: rgba(249, 115, 22, 0.12);
+}
+
+.link.active {
+    border-left: 3px solid #f97316;
+    background-color: rgba(249, 115, 22, 0.12);
+    color: #F5F5F5;
+}
+
+/*Главная информация сайта*/
+
+.content {
+    flex: 1;
+    padding: 50px;
+    background-color: #1C1C1C;
+    animation: fadeIn 0.9s ease;
+}
+
+.content>p {
+    text-align: justify;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #2a2a2a;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: 0.4s ease;
+}
+
+.card:hover .img {
+    transform: scale(1.05);
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.chars {
+    margin-bottom: 15px;
+}
+
+.chars p {
+    font-size: 0.9rem;
+    color: #a3a3a3;
+    margin-bottom: 6px;
+}
+
+.price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #f97316;
+    text-align: right;
+}
+
+.mail {
+    color: #f97316;
+    text-decoration: none;
+}
+
+.mail:hover {
+    color: #fb923c;
+}
+
+/*Подвал*/
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #0f0f0f;
+    border-top: 1px solid #2a2a2a;
+    font-size: 0.9rem;
+    color: #a3a3a3;
+}
+
+footer a {
+    color: #f97316;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #fb923c;
+}
+
+/*Анимации*/
+
+@keyframes fadeIn {
+    from {
+        opacity: 0.5;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Адаптив */
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .side {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #2a2a2a;
+    }
+
+    .content {
+        padding: 25px;
+    }
+}
